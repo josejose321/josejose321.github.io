@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ma Date ba kita? 💖</title>
+    <title>HAHAHAHAHA</title>
 
     <!-- Bootstrap CSS -->
     <link
@@ -34,16 +34,28 @@
   </head>
 
   <body x-data="start()">
-    <div class="container mt-5 py-5">
-      <div class="row mt-5">
+    <!-- Floating Flowers Background -->
+    <div class="floating-flowers">
+      <div class="flower">🌹</div>
+      <div class="flower">🌸</div>
+      <div class="flower">🌺</div>
+      <div class="flower">🌷</div>
+      <div class="flower">🌹</div>
+      <div class="flower">🌸</div>
+      <div class="flower">💐</div>
+      <div class="flower">🌺</div>
+      <div class="flower">🌷</div>
+      <div class="flower">🌹</div>
+    </div>
+
+    <div class="container mt-3 mt-md-5 py-3 py-md-5">
+      <div class="row mt-3 mt-md-5">
         <!-- Initial Question State -->
         <template x-if="!isYes">
-          <div class="mb-5 mt-5 d-flex justify-content-center">
+          <div class="mb-4 mb-md-5 mt-3 mt-md-5 d-flex justify-content-center">
             <img
               :src="gif"
-              class="rounded-3"
-              height="250"
-              width="250"
+              class="main-gif rounded-3"
               alt="Cute animation"
               style="object-fit: cover"
             />
@@ -52,6 +64,11 @@
 
         <!-- Success/Yes State with Dancing GIFs -->
         <div x-show="isYes" x-cloak>
+          <div class="text-center mb-4" data-aos="fade-down" data-aos-delay="100">
+            <h2 class="celebration-title">🎉 Yay! You said YES! 🎉</h2>
+            <p class="celebration-subtitle">I'm so happy you'll be my valentine! 💖</p>
+          </div>
+
           <div
             class="mb-4 d-flex justify-content-center"
             data-aos="zoom-in"
@@ -59,9 +76,7 @@
           >
             <img
               src="https://media.tenor.com/zy6poWNU95IAAAAi/hasher-happy-sticker.gif"
-              class="rounded-3"
-              height="150"
-              width="150"
+              class="celebration-gif rounded-3"
               alt="Happy celebration"
             />
           </div>
@@ -72,9 +87,7 @@
           >
             <img
               src="https://media.tenor.com/Nfb3OcvwVKgAAAAj/%E3%83%80%E3%83%B3%E3%82%B9-%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC.gif"
-              class="rounded-3"
-              height="120"
-              width="120"
+              class="celebration-gif-small rounded-3"
               alt="Dancing"
             />
           </div>
@@ -85,9 +98,7 @@
           >
             <img
               src="https://media.tenor.com/b-IqdISauo8AAAAj/hasher-happy-sticker.gif"
-              class="rounded-3"
-              height="150"
-              width="150"
+              class="celebration-gif rounded-3"
               alt="Happy dance"
             />
           </div>
@@ -98,9 +109,7 @@
           >
             <img
               src="https://media.tenor.com/24B4FzMG7-wAAAAi/ohyeah-meong.gif"
-              class="rounded-3"
-              height="120"
-              width="120"
+              class="celebration-gif-small rounded-3"
               alt="Oh yeah"
             />
           </div>
@@ -111,9 +120,7 @@
           >
             <img
               src="https://media.tenor.com/uWL566aB5I8AAAAi/jagyasini-jagyasini-singh.gif"
-              class="rounded-3"
-              height="150"
-              width="150"
+              class="celebration-gif rounded-3"
               alt="Celebration"
             />
           </div>
@@ -124,9 +131,7 @@
           >
             <img
               src="https://media.tenor.com/-h_MAammROoAAAAi/happy-dance.gif"
-              class="rounded-3"
-              height="120"
-              width="120"
+              class="celebration-gif-small rounded-3"
               alt="Happy dance"
             />
           </div>
@@ -137,41 +142,85 @@
           >
             <img
               src="https://media.tenor.com/O09x7_40xeIAAAAi/dance.gif"
-              class="rounded-3"
-              height="150"
-              width="150"
+              class="celebration-gif rounded-3"
               alt="Dance party"
             />
           </div>
         </div>
 
         <!-- Question Text -->
-        <div class="position-relative mt-4 mb-5" x-show="!isYes">
+        <div class="position-relative mt-3 mt-md-4 mb-4 mb-md-5" x-show="!isYes">
           <div class="d-flex justify-content-center">
-            <h3 class="text-center">Ma Date ba kita sa Feb 14? 💝</h3>
+            <h1 class="question-title text-center">Will you be my valentine po bebe? 💝</h1>
+          </div>
+
+          <!-- Heartfelt Message -->
+          <div class="heartfelt-message mt-4" data-aos="fade-up" data-aos-delay="200">
+            <p class="message-text">
+              Every moment with you feels like a dream come true.
+              Your smile brightens my darkest days, and your laugh is my favorite melody.
+              I want to make this Valentine's Day special for us. 💕
+            </p>
+            <p class="message-text">
+              Let's create beautiful memories together on February 14th! 🌹
+            </p>
           </div>
         </div>
 
         <!-- Buttons -->
         <template x-if="!isYes">
-          <div class="row d-flex justify-content-center mt-4 px-3">
+          <div class="row d-flex justify-content-center mt-3 mt-md-4 px-3">
             <div class="col-12 col-md-5 mb-3 d-flex justify-content-center">
               <button
-                class="btn btn-primary"
+                class="btn btn-primary btn-yes"
                 x-text="btnLabel"
                 @click="yesFunction()"
               ></button>
             </div>
-            <div
-              class="col-12 col-md-5 mb-3 d-flex justify-content-center"
-            >
+            <div class="col-12 col-md-5 mb-3 d-flex justify-content-center">
               <button
                 class="btn btn-primary btn-no"
                 @click="noFunction($event)"
-                
+                @touchstart.prevent="noFunction($event)"
                 x-text="noLabel"
               ></button>
-              <!-- @mouseenter="handleNoHover($event)" -->
+            </div>
+          </div>
+        </template>
+
+        <!-- Why You're Special Section (shown after a few "no" clicks) -->
+        <template x-if="!isYes && noCount >= 3">
+          <div class="reasons-section mt-5" data-aos="fade-up">
+            <h3 class="reasons-title text-center mb-4">Here's why you're special to me... 🥺</h3>
+            <div class="row">
+              <div class="col-12 col-md-6 mb-3" data-aos="fade-right" data-aos-delay="100">
+                <div class="reason-card">
+                  <div class="reason-icon">✨</div>
+                  <h4>Your Smile</h4>
+                  <p>It lights up my world and makes everything better</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 mb-3" data-aos="fade-left" data-aos-delay="200">
+                <div class="reason-card">
+                  <div class="reason-icon">💭</div>
+                  <h4>Your Kindness</h4>
+                  <p>The way you care for others inspires me every day</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 mb-3" data-aos="fade-right" data-aos-delay="300">
+                <div class="reason-card">
+                  <div class="reason-icon">🌟</div>
+                  <h4>Your Personality</h4>
+                  <p>Being with you feels like home - comfortable and warm</p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 mb-3" data-aos="fade-left" data-aos-delay="400">
+                <div class="reason-card">
+                  <div class="reason-icon">💖</div>
+                  <h4>Everything About You</h4>
+                  <p>You make me want to be a better person every single day</p>
+                </div>
+              </div>
             </div>
           </div>
         </template>

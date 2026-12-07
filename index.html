@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HAHAHAHAHA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>A Party Invitation for Maam Rona 🎉</title>
 
     <!-- Bootstrap CSS -->
     <link
@@ -34,29 +34,113 @@
   </head>
 
   <body x-data="start()">
-    <!-- Floating Flowers Background -->
+    <!-- Non-blocking redirect countdown badge, kept out of the way so the confetti/GIFs stay visible -->
+    <div class="redirect-countdown-badge" x-show="redirectCountdown !== null" x-cloak>
+      <span x-text="'Pupunta na po tayo sa ' + redirectLabel + ' sa ' + redirectCountdown + ' segundo... 🎉'"></span>
+    </div>
+
+    <!-- Floating Party Decorations Background -->
     <div class="floating-flowers">
-      <div class="flower">🌹</div>
-      <div class="flower">🌸</div>
-      <div class="flower">🌺</div>
-      <div class="flower">🌷</div>
-      <div class="flower">🌹</div>
-      <div class="flower">🌸</div>
+      <div class="flower">🎉</div>
+      <div class="flower">🎈</div>
+      <div class="flower">🎊</div>
+      <div class="flower">🥳</div>
+      <div class="flower">🎉</div>
+      <div class="flower">🎈</div>
       <div class="flower">💐</div>
-      <div class="flower">🌺</div>
-      <div class="flower">🌷</div>
-      <div class="flower">🌹</div>
+      <div class="flower">🎊</div>
+      <div class="flower">🎁</div>
+      <div class="flower">🎉</div>
     </div>
 
     <div class="container mt-3 mt-md-5 py-3 py-md-5">
       <div class="row mt-3 mt-md-5">
+
+        <!-- Appreciation Message State (shown first, before the invitation question) -->
+        <template x-if="!isYes && showAppreciation">
+          <div class="appreciation-wrapper" data-aos="fade-up">
+            <h2 class="appreciation-title text-center mb-3">For Maam Rona, With Gratitude 💐</h2>
+            <p class="appreciation-hint text-center mb-3" x-show="!appreciationScrolledEnd">
+              ↓ Please scroll down to read the whole message ↓
+            </p>
+
+            <div
+              class="appreciation-scroll"
+              x-ref="appreciationBox"
+              @scroll="checkAppreciationScroll($event)"
+            >
+              <div class="appreciation-section">
+                <h4>1. Dear Maam Rona,</h4>
+                <p>
+                  Before anything else, we just want to take a moment to say thank you.
+                  Thank you for being someone who shows up fully, every single day, for the
+                  people around you. Moments like this don't feel complete without
+                  acknowledging the people who make them possible — and you are one of them. 💕
+                </p>
+              </div>
+
+              <div class="appreciation-section">
+                <h4>2. Your Guidance</h4>
+                <p>
+                  Your guidance has meant more than you probably realize. Whenever things felt
+                  uncertain or overwhelming, your advice and your patience helped make sense of
+                  it all. You have a way of making hard things feel manageable, and that is a
+                  rare and precious gift. 🙏
+                </p>
+              </div>
+
+              <div class="appreciation-section">
+                <h4>3. Your Kindness</h4>
+                <p>
+                  Your kindness never goes unnoticed, even when it's quiet — a small word of
+                  encouragement, a bit of understanding on a hard day, or just being someone
+                  who genuinely listens. Those little moments add up to something big, and we
+                  carry them with us. ✨
+                </p>
+              </div>
+
+              <div class="appreciation-section">
+                <h4>4. Your Inspiration</h4>
+                <p>
+                  You inspire the people around you to do better, try harder, and be kinder —
+                  often without even trying to. Watching the way you handle things with grace
+                  has taught lessons that no lecture ever could. Thank you for leading by
+                  example. 🌟
+                </p>
+              </div>
+
+              <div class="appreciation-section">
+                <h4>5. Thank You, Truly</h4>
+                <p>
+                  So before we ask you anything else, we just wanted you to know how
+                  appreciated you are. Maam Rona, thank you for everything — truly. 💖
+                </p>
+                <p>
+                  And because we appreciate you so much, we'd love nothing more than to
+                  celebrate with you. Which brings us to a question...
+                </p>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+              <button
+                class="btn btn-primary continue-btn"
+                :disabled="!appreciationScrolledEnd"
+                @click="continueToInvitation()"
+              >
+                Continue to the Invitation 💌
+              </button>
+            </div>
+          </div>
+        </template>
+
         <!-- Initial Question State -->
-        <template x-if="!isYes">
+        <template x-if="!isYes && !showAppreciation">
           <div class="mb-4 mb-md-5 mt-3 mt-md-5 d-flex justify-content-center">
             <img
               :src="gif"
               class="main-gif rounded-3"
-              alt="Cute animation"
+              alt="Cute Pikachu animation"
               style="object-fit: cover"
             />
           </div>
@@ -65,8 +149,8 @@
         <!-- Success/Yes State with Dancing GIFs -->
         <div x-show="isYes" x-cloak>
           <div class="text-center mb-4" data-aos="fade-down" data-aos-delay="100">
-            <h2 class="celebration-title">🎉 Yay! You said YES! 🎉</h2>
-            <p class="celebration-subtitle">I'm so happy you'll be my valentine! 💖</p>
+            <h2 class="celebration-title">🎉 Yay! See you at the party! 🎉</h2>
+            <p class="celebration-subtitle">Thank you so much, Maam Rona, for saying yes! 💖</p>
           </div>
 
           <div
@@ -75,7 +159,7 @@
             data-aos-delay="300"
           >
             <img
-              src="https://media.tenor.com/zy6poWNU95IAAAAi/hasher-happy-sticker.gif"
+              src="./assets/celebration-happy1.gif"
               class="celebration-gif rounded-3"
               alt="Happy celebration"
             />
@@ -86,7 +170,7 @@
             data-aos-delay="500"
           >
             <img
-              src="https://media.tenor.com/Nfb3OcvwVKgAAAAj/%E3%83%80%E3%83%B3%E3%82%B9-%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC.gif"
+              src="./assets/celebration-dancing.gif"
               class="celebration-gif-small rounded-3"
               alt="Dancing"
             />
@@ -97,7 +181,7 @@
             data-aos-delay="700"
           >
             <img
-              src="https://media.tenor.com/b-IqdISauo8AAAAj/hasher-happy-sticker.gif"
+              src="./assets/celebration-happy2.gif"
               class="celebration-gif rounded-3"
               alt="Happy dance"
             />
@@ -108,7 +192,7 @@
             data-aos-delay="900"
           >
             <img
-              src="https://media.tenor.com/24B4FzMG7-wAAAAi/ohyeah-meong.gif"
+              src="./assets/celebration-ohyeah.gif"
               class="celebration-gif-small rounded-3"
               alt="Oh yeah"
             />
@@ -119,7 +203,7 @@
             data-aos-delay="1100"
           >
             <img
-              src="https://media.tenor.com/uWL566aB5I8AAAAi/jagyasini-jagyasini-singh.gif"
+              src="./assets/celebration-party.gif"
               class="celebration-gif rounded-3"
               alt="Celebration"
             />
@@ -130,7 +214,7 @@
             data-aos-delay="1300"
           >
             <img
-              src="https://media.tenor.com/-h_MAammROoAAAAi/happy-dance.gif"
+              src="./assets/celebration-happydance.gif"
               class="celebration-gif-small rounded-3"
               alt="Happy dance"
             />
@@ -141,35 +225,23 @@
             data-aos-delay="1500"
           >
             <img
-              src="https://media.tenor.com/O09x7_40xeIAAAAi/dance.gif"
+              src="./assets/celebration-danceparty.gif"
               class="celebration-gif rounded-3"
               alt="Dance party"
             />
           </div>
         </div>
 
-        <!-- Question Text -->
-        <div class="position-relative mt-3 mt-md-4 mb-4 mb-md-5" x-show="!isYes">
+        <!-- Question Title -->
+        <div class="position-relative mt-3 mt-md-4 mb-3" x-show="!isYes && !showAppreciation">
           <div class="d-flex justify-content-center">
-            <h1 class="question-title text-center">Will you be my valentine po bebe? 💝</h1>
-          </div>
-
-          <!-- Heartfelt Message -->
-          <div class="heartfelt-message mt-4" data-aos="fade-up" data-aos-delay="200">
-            <p class="message-text">
-              Every moment with you feels like a dream come true.
-              Your smile brightens my darkest days, and your laugh is my favorite melody.
-              I want to make this Valentine's Day special for us. 💕
-            </p>
-            <p class="message-text">
-              Let's create beautiful memories together on February 14th! 🌹
-            </p>
+            <h1 class="question-title text-center">Maam Rona, invite po kita sa party. Pwede ka po ba? 🎉</h1>
           </div>
         </div>
 
-        <!-- Buttons -->
-        <template x-if="!isYes">
-          <div class="row d-flex justify-content-center mt-3 mt-md-4 px-3">
+        <!-- Buttons (kept right under the question so they're reachable without scrolling) -->
+        <template x-if="!isYes && !showAppreciation">
+          <div class="row d-flex justify-content-center mt-3 px-3">
             <div class="col-12 col-md-5 mb-3 d-flex justify-content-center">
               <button
                 class="btn btn-primary btn-yes"
@@ -188,42 +260,67 @@
           </div>
         </template>
 
-        <!-- Why You're Special Section (shown after a few "no" clicks) -->
-        <template x-if="!isYes && noCount >= 3">
-          <div class="reasons-section mt-5" data-aos="fade-up">
-            <h3 class="reasons-title text-center mb-4">Here's why you're special to me... 🥺</h3>
-            <div class="row">
-              <div class="col-12 col-md-6 mb-3" data-aos="fade-right" data-aos-delay="100">
-                <div class="reason-card">
-                  <div class="reason-icon">✨</div>
-                  <h4>Your Smile</h4>
-                  <p>It lights up my world and makes everything better</p>
-                </div>
-              </div>
-              <div class="col-12 col-md-6 mb-3" data-aos="fade-left" data-aos-delay="200">
-                <div class="reason-card">
-                  <div class="reason-icon">💭</div>
-                  <h4>Your Kindness</h4>
-                  <p>The way you care for others inspires me every day</p>
-                </div>
-              </div>
-              <div class="col-12 col-md-6 mb-3" data-aos="fade-right" data-aos-delay="300">
-                <div class="reason-card">
-                  <div class="reason-icon">🌟</div>
-                  <h4>Your Personality</h4>
-                  <p>Being with you feels like home - comfortable and warm</p>
-                </div>
-              </div>
-              <div class="col-12 col-md-6 mb-3" data-aos="fade-left" data-aos-delay="400">
-                <div class="reason-card">
-                  <div class="reason-icon">💖</div>
-                  <h4>Everything About You</h4>
-                  <p>You make me want to be a better person every single day</p>
-                </div>
-              </div>
+        <!-- Playful hint about the No button -->
+        <template x-if="!isYes && !showAppreciation">
+          <p class="no-button-hint text-center">
+            Psst, pwede mo namang i-try i-click yung "No" paulit-ulit, laro lang po 'yon 😄
+          </p>
+        </template>
+
+        <!-- Hint to scroll down for the party details -->
+        <template x-if="!isYes && !showAppreciation">
+          <p class="scroll-down-hint text-center">
+            ↓ I-scroll pababa para makita ang party details ↓
+          </p>
+        </template>
+
+        <!-- Heartfelt Message + Party Details -->
+        <div class="mb-4 mb-md-5" x-show="!isYes && !showAppreciation">
+          <div class="heartfelt-message mt-4" data-aos="fade-up" data-aos-delay="200">
+            <p class="message-text">
+              Hi Maam Rona! May munti kaming celebration bukas, December 8, 2026, at sobrang
+              saya ko kung makakasama ka po. 🎈
+            </p>
+            <p class="message-text">
+              Pero okay lang talaga po kung hindi kayo makakasama — gusto ko lang po kayo
+              personally imbitahan at ipaalam na laging welcome po kayo. 🎊
+            </p>
+          </div>
+
+          <div class="party-details mt-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="detail-row">
+              <span class="detail-icon">📅</span>
+              <span class="detail-label">Date:</span>
+              <span class="detail-value">December 8, 2026 (Tuesday)</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-icon">🕒</span>
+              <span class="detail-label">Time:</span>
+              <span class="detail-value">5:00 PM onwards (after duty)</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-icon">📍</span>
+              <span class="detail-label">Location:</span>
+              <span class="detail-value">
+                <a
+                  href="https://www.google.com/maps?q=13.632974786746635,123.22165347508863"
+                  target="_blank"
+                  rel="noopener"
+                  class="gmap-link"
+                >3JZ'S Private Yard</a>
+              </span>
+            </div>
+
+            <div class="map-embed-wrapper mt-3">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3877.4072278022004!2d123.22165347508863!3d13.632974786746635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a1f386c5058903%3A0xd722e1feb9c2584a!2s3JZ'S%20Private%20Yard!5e0!3m2!1sen!2sph!4v1796640435476!5m2!1sen!2sph"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
             </div>
           </div>
-        </template>
+        </div>
       </div>
     </div>
 

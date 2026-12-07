@@ -36,10 +36,42 @@ if (window.innerWidth > 768) {
 function start() {
     return {
         isYes: false,
-        btnLabel: "YES! 💖",
-        noLabel: "NO! 💔",
-        gif: "./assets/cute.gif",
+        showAppreciation: true,
+        appreciationScrolledEnd: false,
+        redirectCountdown: null,
+        redirectLabel: '',
+        btnLabel: "YES! 🎉",
+        noLabel: "NO 🙂",
+        gif: "./assets/pikachu-cute.gif",
         noCount: 0,
+
+        checkAppreciationScroll(event) {
+            const el = event.target;
+            const reachedEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 10;
+            if (reachedEnd) {
+                this.appreciationScrolledEnd = true;
+            }
+        },
+
+        continueToInvitation() {
+            this.showAppreciation = false;
+            setTimeout(() => {
+                AOS.refresh();
+            }, 100);
+        },
+
+        startRedirectCountdown(url, label, seconds = 10) {
+            this.redirectLabel = label;
+            this.redirectCountdown = seconds;
+
+            const interval = setInterval(() => {
+                this.redirectCountdown--;
+                if (this.redirectCountdown <= 0) {
+                    clearInterval(interval);
+                    window.location.href = url;
+                }
+            }, 1000);
+        },
 
         yesFunction() {
             this.isYes = true;
@@ -48,7 +80,7 @@ function start() {
             if (typeof JSConfetti !== 'undefined') {
                 const jsConfetti = new JSConfetti();
                 jsConfetti.addConfetti({
-                    emojis: ['💖', '💕', '💗', '💓', '💝', '❤️', '🌹'],
+                    emojis: ['🎉', '🎊', '🥳', '🎈', '🎁', '✨'],
                     emojiSize: 50,
                     confettiNumber: 100,
                 });
@@ -64,10 +96,10 @@ function start() {
                     });
                 }, 1000);
 
-                // Flower rain after 2 seconds
+                // Balloon rain after 2 seconds
                 setTimeout(() => {
                     jsConfetti.addConfetti({
-                        emojis: ['🌹', '🌸', '🌺', '🌷', '💐', '🌻'],
+                        emojis: ['🎈', '🎉', '🎊', '💐', '🥳', '🌟'],
                         emojiSize: 60,
                         confettiNumber: 80,
                     });
@@ -76,7 +108,7 @@ function start() {
                 // Final celebration burst after 3.5 seconds
                 setTimeout(() => {
                     jsConfetti.addConfetti({
-                        emojis: ['💖', '🌹', '💕', '🌸', '💗', '🌺'],
+                        emojis: ['🎉', '💖', '🎊', '🌟', '🥳', '🎈'],
                         emojiSize: 45,
                         confettiNumber: 120,
                     });
@@ -85,27 +117,27 @@ function start() {
 
             // Show sweet alert
             Swal.fire({
-                title: '💖 Best Decision Ever! 💖',
+                title: '🎉 Yay, Thank You! 🎉',
                 html: `
                     <div style="padding: 20px;">
                         <p style="font-size: 1.3rem; font-weight: 600; margin-bottom: 15px;">
-                            You just made me the happiest person! 🥰
+                            Thank you so much, Maam Rona! 🥰
                         </p>
                         <p style="font-size: 1.1rem; margin-bottom: 10px;">
-                            I promise to make February 14th unforgettable for us! 🌹
+                            We can't wait to celebrate with you on December 8, 2026! 🎈
                         </p>
                         <p style="font-size: 1rem; color: #666; margin-top: 15px;">
-                            I can't wait to spend this special day with you, bebe! ✨
+                            See the party details (date, time, and location) below on this page. ✨
                         </p>
                         <div style="margin-top: 20px; padding: 15px; background: #fff0f5; border-radius: 10px;">
                             <p style="font-size: 0.95rem; color: #e91e63; font-weight: 500;">
-                                💝 Let me know the details! 💝
+                                💝 Feel free to message us if you have any questions! 💝
                             </p>
                         </div>
                     </div>
                 `,
                 icon: 'success',
-                confirmButtonText: '💬 Message me on Facebook',
+                confirmButtonText: '💬 Message on Facebook',
                 confirmButtonColor: '#f5576c',
                 showCancelButton: true,
                 cancelButtonText: '📮 Send an NGL message',
@@ -125,9 +157,9 @@ function start() {
                 allowEscapeKey: false
             }).then((result) => {
                 if (result.isConfirmed) {
-                    window.location.href = "https://www.facebook.com/jose.evascoii.7";
+                    this.startRedirectCountdown("https://www.facebook.com/jose.evascoii.7", "Facebook", 10);
                 } else if (result.dismiss === Swal.DismissReason.cancel) {
-                    window.location.href = "https://www.ngl.link/jose26459";
+                    this.startRedirectCountdown("https://www.ngl.link/jose26459", "NGL", 10);
                 }
             });
 
@@ -176,35 +208,34 @@ function start() {
         },
 
         noFunction(event) {
-            this.handleNoHover(event);
             this.noCount++;
 
-            // Change button label to make it harder to say no
+            // Keep the button dodging on every click (including past the last message)
+            // so it stays part of the game and never sits frozen on top of other content.
+            this.handleNoHover(event);
+
+            // Only escalate the resize/shake/sad-gif for the first couple of clicks - after that, no more pestering
+            const isPlayfulStage = this.noCount <= 2;
+
+            // Light, non-guilt-tripping labels that settle into a genuine "no pressure" message
             const noMessages = [
-                "SURE KA NA PO? 🥺",
-                "DI MO ME LAB? 💭",
-                "PLEASE? NAIIYAK NA ME 🙏",
-                "ALONE AKO NETO SA FEB 14 🥺",
-                "Ma sanaol na lang ako kani sa feb 14! 💔",
-                "BAKA MAGBAGO PA ISIP MO? ✨",
-                "ARAY KO PAKAK! 😢",
-                "PLEASE PO! ⏰",
-                "REALLY BA? 😭",
-                "NAKAKAIYAK! 💔💔",
-                "MAG YES KA NA LANG! 😤"
+                "Sigurado na po ba, Maam? 😊",
+                "Ay, okay lang po! 💐",
+                "Siguradong-sigurado na po ba kayo? 🥹",
+                "Hehe, okay lang talaga po, promise! 😄",
+                "Sana makasama ka po, pero okay lang din po talaga 🌸",
+                "Last try na lang po namin, hehe 😆",
+                "No pressure talaga po, Maam! Whenever you're free 😊"
             ];
+            this.noLabel = this.noCount <= noMessages.length
+                ? noMessages[this.noCount - 1]
+                : noMessages[noMessages.length - 1];
 
-            if (this.noCount <= noMessages.length) {
-                this.noLabel = noMessages[this.noCount - 1];
-            } else {
-                this.noLabel = "MAG YES NA NGANI! 💖";
-            }
-
-            // Make YES button bigger and NO button smaller (responsive)
+            // Playfully resize the buttons for the first couple of clicks only
             const yesBtn = document.querySelector('.btn-yes');
             const noBtn = document.querySelector('.btn-no');
 
-            if (yesBtn && noBtn) {
+            if (yesBtn && noBtn && isPlayfulStage) {
                 const isMobile = window.innerWidth <= 768;
                 const baseFontSize = isMobile ? 19 : 24;
 
@@ -224,35 +255,24 @@ function start() {
                 }
             }
 
-            // Change GIF to sadder ones as user keeps clicking no
-            const sadGifs = [
-                "./assets/sad1.gif",
-                "./assets/sad2.gif",
-                "./assets/sad3.gif",
-                "./assets/sad4.gif",
-                "./assets/sad5.gif",
-                "./assets/sad6.gif",
-                "./assets/sad7.gif",
-            ];
-
-            if (this.noCount <= sadGifs.length) {
-                this.gif = sadGifs[this.noCount - 1];
+            // A mildly amused GIF for the first couple of clicks, then settle back to neutral
+            if (this.noCount === 1) {
+                this.gif = "./assets/sad1.gif";
+            } else if (this.noCount === 2) {
+                this.gif = "./assets/sad2.gif";
+            } else {
+                this.gif = "./assets/pikachu-cute.gif";
             }
 
-            // Shake animation
-            const container = document.querySelector('.container');
-            if (container) {
-                container.style.animation = 'shake 0.5s';
-                setTimeout(() => {
-                    container.style.animation = '';
-                }, 500);
-            }
-
-            // Refresh AOS animations when reasons section appears
-            if (this.noCount === 3) {
-                setTimeout(() => {
-                    AOS.refresh();
-                }, 100);
+            // Shake animation only during the playful stage
+            if (isPlayfulStage) {
+                const container = document.querySelector('.container');
+                if (container) {
+                    container.style.animation = 'shake 0.5s';
+                    setTimeout(() => {
+                        container.style.animation = '';
+                    }, 500);
+                }
             }
         }
     }

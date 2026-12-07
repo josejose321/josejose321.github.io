@@ -9,6 +9,12 @@ body {
     background-attachment: fixed;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
 }
 
 /* Animated background hearts */
@@ -48,7 +54,7 @@ body::after {
 
 .flower {
     position: absolute;
-    font-size: 40px;
+    font-size: 30px;
     opacity: 0.15;
     animation-timing-function: ease-in-out;
     animation-iteration-count: infinite;
@@ -66,7 +72,7 @@ body::after {
     content: '🌸';
     left: 15%;
     top: -50px;
-    font-size: 35px;
+    font-size: 28px;
     animation: floatDown 18s infinite;
     animation-delay: 3s;
 }
@@ -75,7 +81,7 @@ body::after {
     content: '🌺';
     left: 30%;
     top: -50px;
-    font-size: 45px;
+    font-size: 35px;
     animation: floatDown 20s infinite;
     animation-delay: 6s;
 }
@@ -92,7 +98,7 @@ body::after {
     content: '🌹';
     left: 65%;
     top: -50px;
-    font-size: 38px;
+    font-size: 30px;
     animation: floatDown 19s infinite;
     animation-delay: 8s;
 }
@@ -101,7 +107,7 @@ body::after {
     content: '🌸';
     left: 80%;
     top: -50px;
-    font-size: 42px;
+    font-size: 35px;
     animation: floatDown 17s infinite;
     animation-delay: 4s;
 }
@@ -110,7 +116,7 @@ body::after {
     content: '💐';
     left: 90%;
     top: -50px;
-    font-size: 50px;
+    font-size: 35px;
     animation: floatDown 22s infinite;
     animation-delay: 10s;
 }
@@ -119,7 +125,7 @@ body::after {
     content: '🌺';
     left: 20%;
     bottom: -50px;
-    font-size: 40px;
+    font-size: 30px;
     animation: floatUp 18s infinite;
     animation-delay: 1s;
 }
@@ -128,7 +134,7 @@ body::after {
     content: '🌷';
     left: 70%;
     bottom: -50px;
-    font-size: 36px;
+    font-size: 28px;
     animation: floatUp 20s infinite;
     animation-delay: 5s;
 }
@@ -138,6 +144,36 @@ body::after {
     left: 40%;
     animation: floatSideways 25s infinite;
     animation-delay: 7s;
+}
+
+@media (min-width: 577px) {
+    .flower {
+        font-size: 40px;
+    }
+
+    .flower:nth-child(2) {
+        font-size: 35px;
+    }
+
+    .flower:nth-child(3) {
+        font-size: 45px;
+    }
+
+    .flower:nth-child(5) {
+        font-size: 38px;
+    }
+
+    .flower:nth-child(6) {
+        font-size: 42px;
+    }
+
+    .flower:nth-child(7) {
+        font-size: 50px;
+    }
+
+    .flower:nth-child(9) {
+        font-size: 36px;
+    }
 }
 
 @keyframes float {
@@ -220,10 +256,18 @@ body::after {
     z-index: 1;
 }
 
-/* Question text styling */
+/* Bootstrap's .row is display:flex; without this, plain (non .col-*) direct
+   children get ambiguous shrink-to-fit widths instead of filling the row,
+   which breaks nested width:100% elements (like the map embed) inconsistently
+   across browsers. Force every direct child to take the full row width. */
+.row > * {
+    width: 100%;
+}
+
+/* Question text styling - mobile sizing first, scaled up below */
 .question-title {
     color: #fff;
-    font-size: 2.5rem;
+    font-size: 1.5rem;
     font-weight: 700;
     text-shadow:
         0 0 10px rgba(255, 255, 255, 0.5),
@@ -231,20 +275,26 @@ body::after {
         0 0 30px rgba(255, 255, 255, 0.2);
     animation: pulse 2s infinite;
     text-align: center;
-    padding: 20px;
+    padding: 12px;
     background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-radius: 20px;
     border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
-h3 {
-    color: #fff;
-    font-size: 2rem;
-    font-weight: 700;
-    text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.5),
-        0 0 20px rgba(255, 255, 255, 0.3);
+@media (min-width: 577px) {
+    .question-title {
+        font-size: 1.8rem;
+        padding: 15px;
+    }
+}
+
+@media (min-width: 769px) {
+    .question-title {
+        font-size: 2.5rem;
+        padding: 20px;
+    }
 }
 
 @keyframes pulse {
@@ -272,34 +322,63 @@ img:hover {
         0 0 30px rgba(255, 255, 255, 0.3);
 }
 
-/* Main GIF responsive sizing */
+/* Main GIF responsive sizing - mobile first */
 .main-gif {
-    width: 250px;
-    height: 250px;
+    width: 180px;
+    height: 180px;
     max-width: 90vw;
     max-height: 90vw;
 }
 
-/* Celebration GIF sizing */
+@media (min-width: 577px) {
+    .main-gif {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (min-width: 769px) {
+    .main-gif {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+/* Celebration GIF sizing - mobile first */
 .celebration-gif {
-    width: 150px;
-    height: 150px;
+    width: 100px;
+    height: 100px;
 }
 
 .celebration-gif-small {
-    width: 120px;
-    height: 120px;
+    width: 80px;
+    height: 80px;
 }
 
-/* Button styling */
+@media (min-width: 769px) {
+    .celebration-gif {
+        width: 150px;
+        height: 150px;
+    }
+
+    .celebration-gif-small {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Button styling - mobile first (full width, touch-friendly) */
 .btn-primary {
     background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
     border: none !important;
-    font-size: 1.5rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    padding: 15px 40px;
+    padding: 14px 30px;
+    min-height: 55px;
+    width: 100%;
+    max-width: 300px;
     border-radius: 50px;
-    box-shadow: 
+    box-shadow:
         0 10px 30px rgba(245, 87, 108, 0.4),
         0 0 20px rgba(240, 147, 251, 0.3);
     transition: all 0.3s ease;
@@ -308,6 +387,23 @@ img:hover {
     text-transform: uppercase;
     letter-spacing: 2px;
     color: white !important;
+}
+
+@media (min-width: 577px) {
+    .btn-primary {
+        font-size: 1.2rem;
+        padding: 15px 35px;
+    }
+}
+
+@media (min-width: 769px) {
+    .btn-primary {
+        font-size: 1.5rem;
+        padding: 15px 40px;
+        min-height: auto;
+        width: auto;
+        max-width: none;
+    }
 }
 
 .btn-primary::before {
@@ -332,7 +428,7 @@ img:hover {
 .btn-primary:hover {
     background: linear-gradient(135deg, #ff6b9d 0%, #c86dd7 100%) !important;
     transform: translateY(-5px) scale(1.05);
-    box-shadow: 
+    box-shadow:
         0 15px 40px rgba(245, 87, 108, 0.6),
         0 0 30px rgba(240, 147, 251, 0.5);
 }
@@ -356,31 +452,101 @@ img:hover {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Heartfelt message styling */
+/* Non-blocking redirect countdown badge - small pill, doesn't cover the celebration behind it */
+.redirect-countdown-badge {
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 12px;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    max-width: 90vw;
+}
+
+/* Hint that clicking "No" is just for fun */
+.no-button-hint {
+    color: #fff;
+    font-size: 0.9rem;
+    opacity: 0.85;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    margin: 0 20px 10px;
+}
+
+/* Hint to scroll down for the party details */
+.scroll-down-hint {
+    color: #fff;
+    font-size: 0.95rem;
+    opacity: 0.85;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    margin: 10px 20px 0;
+    animation: bounceHint 1.5s infinite;
+}
+
+/* Heartfelt message styling - mobile first */
 .heartfelt-message {
     background: rgba(255, 255, 255, 0.15);
+    -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
     border-radius: 25px;
-    padding: 25px;
+    padding: 15px;
     border: 2px solid rgba(255, 255, 255, 0.3);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-    margin: 0 auto;
-    max-width: 600px;
+    margin: 0 10px;
+}
+
+@media (min-width: 577px) {
+    .heartfelt-message {
+        padding: 20px;
+        margin: 0 10px;
+    }
+}
+
+@media (min-width: 769px) {
+    .heartfelt-message {
+        padding: 25px;
+        margin: 0 auto;
+        max-width: 600px;
+    }
 }
 
 .message-text {
     color: #fff;
-    font-size: 1.1rem;
-    line-height: 1.8;
+    font-size: 0.95rem;
+    line-height: 1.6;
     margin-bottom: 15px;
     text-align: center;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* Celebration title and subtitle */
+@media (min-width: 577px) {
+    .message-text {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+}
+
+@media (min-width: 769px) {
+    .message-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+}
+
+/* Celebration title and subtitle - mobile first */
 .celebration-title {
     color: #fff;
-    font-size: 2.5rem;
+    font-size: 1.5rem;
     font-weight: 800;
     text-shadow:
         0 0 20px rgba(255, 255, 255, 0.8),
@@ -391,185 +557,25 @@ img:hover {
 
 .celebration-subtitle {
     color: #fff;
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     font-weight: 400;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     opacity: 0.95;
 }
 
-/* Reasons section styling */
-.reasons-section {
-    padding: 20px;
-    width: 100%;
-}
-
-.reasons-title {
-    color: #fff;
-    font-size: 2rem;
-    font-weight: 700;
-    text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.5),
-        0 0 20px rgba(255, 255, 255, 0.3);
-    margin-bottom: 30px;
-}
-
-.reason-card {
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(15px);
-    border-radius: 20px;
-    padding: 25px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    height: 100%;
-    text-align: center;
-}
-
-.reason-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-    background: rgba(255, 255, 255, 0.2);
-}
-
-.reason-icon {
-    font-size: 3rem;
-    margin-bottom: 15px;
-    animation: float 3s infinite ease-in-out;
-}
-
-.reason-card h4 {
-    color: #fff;
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-}
-
-.reason-card p {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 1rem;
-    line-height: 1.6;
-    margin: 0;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .question-title {
-        font-size: 1.8rem;
-        padding: 15px;
-    }
-
-    h3 {
-        font-size: 1.5rem;
-        padding: 15px;
-    }
-
-    .btn-primary {
-        font-size: 1.2rem;
-        padding: 15px 35px;
-        min-height: 55px;
-        width: 100%;
-        max-width: 300px;
-    }
-
-    .main-gif {
-        width: 200px;
-        height: 200px;
-    }
-
-    .celebration-gif {
-        width: 100px;
-        height: 100px;
-    }
-
-    .celebration-gif-small {
-        width: 80px;
-        height: 80px;
-    }
-
-    .heartfelt-message {
-        padding: 20px;
-        margin: 0 10px;
-    }
-
-    .message-text {
-        font-size: 1rem;
-        line-height: 1.6;
-    }
-
+@media (min-width: 577px) {
     .celebration-title {
         font-size: 1.8rem;
     }
+}
 
-    .celebration-subtitle {
-        font-size: 1.1rem;
-    }
-
-    .reasons-title {
-        font-size: 1.6rem;
-    }
-
-    .reason-card {
-        padding: 20px;
-        margin-bottom: 15px;
-    }
-
-    .reason-icon {
+@media (min-width: 769px) {
+    .celebration-title {
         font-size: 2.5rem;
     }
 
-    .reason-card h4 {
-        font-size: 1.2rem;
-    }
-
-    .reason-card p {
-        font-size: 0.95rem;
-    }
-}
-
-/* Extra small devices */
-@media (max-width: 576px) {
-    .question-title {
-        font-size: 1.5rem;
-        padding: 12px;
-    }
-
-    .btn-primary {
-        font-size: 1.1rem;
-        padding: 14px 30px;
-    }
-
-    .main-gif {
-        width: 180px;
-        height: 180px;
-    }
-
-    .heartfelt-message {
-        padding: 15px;
-    }
-
-    .message-text {
-        font-size: 0.95rem;
-    }
-
-    .celebration-title {
-        font-size: 1.5rem;
-    }
-
-    .reasons-section {
-        padding: 10px;
-    }
-
-    /* Reduce flower sizes on mobile */
-    .flower {
-        font-size: 30px;
-    }
-
-    .flower:nth-child(3),
-    .flower:nth-child(6),
-    .flower:nth-child(7) {
-        font-size: 35px;
+    .celebration-subtitle {
+        font-size: 1.3rem;
     }
 }
 
@@ -594,8 +600,15 @@ div[x-show="isYes"] {
 
 /* Position relative container enhancement */
 .position-relative {
-    margin-top: 3rem !important;
-    margin-bottom: 2rem;
+    margin-top: 1.5rem !important;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 769px) {
+    .position-relative {
+        margin-top: 3rem !important;
+        margin-bottom: 2rem;
+    }
 }
 
 /* Smooth transitions for Alpine.js show/hide */
@@ -636,32 +649,217 @@ div[x-show="isYes"] {
     }
 }
 
-/* SweetAlert custom styling */
+/* SweetAlert custom styling - mobile first */
 .swal-wide {
-    width: 90% !important;
+    width: 95% !important;
     max-width: 600px !important;
 }
 
 .swal-button-confirm,
 .swal-button-cancel {
-    font-size: 1rem !important;
-    padding: 12px 24px !important;
+    font-size: 0.9rem !important;
+    padding: 10px 20px !important;
     border-radius: 25px !important;
     font-weight: 600 !important;
-    margin: 5px !important;
+    width: 100% !important;
+    margin: 5px 0 !important;
 }
 
-@media (max-width: 576px) {
+@media (min-width: 577px) {
     .swal-wide {
-        width: 95% !important;
-        font-size: 0.9rem !important;
+        width: 90% !important;
     }
 
     .swal-button-confirm,
     .swal-button-cancel {
-        font-size: 0.9rem !important;
-        padding: 10px 20px !important;
-        width: 100% !important;
-        margin: 5px 0 !important;
+        font-size: 1rem !important;
+        padding: 12px 24px !important;
+        width: auto !important;
+        margin: 5px !important;
     }
+}
+
+/* Appreciation message section - mobile first */
+.appreciation-wrapper {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.appreciation-title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.5),
+        0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+@media (min-width: 577px) {
+    .appreciation-title {
+        font-size: 2rem;
+    }
+}
+
+.appreciation-hint {
+    color: #fff;
+    font-size: 0.95rem;
+    opacity: 0.85;
+    animation: bounceHint 1.5s infinite;
+}
+
+@keyframes bounceHint {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+.appreciation-scroll {
+    height: 280px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    background: rgba(255, 255, 255, 0.15);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.appreciation-section {
+    height: 280px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22px 20px;
+    box-sizing: border-box;
+}
+
+@media (min-width: 577px) {
+    .appreciation-scroll,
+    .appreciation-section {
+        height: 320px;
+    }
+
+    .appreciation-section {
+        padding: 30px 35px;
+    }
+}
+
+.appreciation-section h4 {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.appreciation-section p {
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    margin-bottom: 12px;
+}
+
+@media (min-width: 577px) {
+    .appreciation-section h4 {
+        font-size: 1.3rem;
+    }
+
+    .appreciation-section p {
+        font-size: 1.05rem;
+    }
+}
+
+.continue-btn {
+    font-size: 1.1rem !important;
+    padding: 12px 30px !important;
+}
+
+.continue-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Party details - mobile first */
+.party-details {
+    background: rgba(255, 255, 255, 0.15);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 15px 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 600px;
+    margin: 20px auto 0;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 0.95rem;
+    padding: 8px 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    flex-wrap: wrap;
+}
+
+@media (min-width: 577px) {
+    .party-details {
+        padding: 20px 25px;
+    }
+
+    .detail-row {
+        font-size: 1.05rem;
+    }
+}
+
+.detail-row + .detail-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.detail-icon {
+    font-size: 1.2rem;
+}
+
+.detail-label {
+    font-weight: 700;
+}
+
+.gmap-link {
+    color: #ffe9a8;
+    text-decoration: underline;
+}
+
+.gmap-link:hover {
+    color: #fff;
+}
+
+/* Responsive embedded Google Maps */
+.map-embed-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.map-embed-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }

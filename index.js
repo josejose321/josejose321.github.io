@@ -37,21 +37,12 @@ function start() {
     return {
         isYes: false,
         showAppreciation: true,
-        appreciationScrolledEnd: false,
         redirectCountdown: null,
         redirectLabel: '',
         btnLabel: "YES! 🎉",
         noLabel: "NO 🙂",
         gif: "./assets/pikachu-cute.gif",
         noCount: 0,
-
-        checkAppreciationScroll(event) {
-            const el = event.target;
-            const reachedEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 10;
-            if (reachedEnd) {
-                this.appreciationScrolledEnd = true;
-            }
-        },
 
         continueToInvitation() {
             this.showAppreciation = false;

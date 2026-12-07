@@ -59,73 +59,22 @@
         <!-- Appreciation Message State (shown first, before the invitation question) -->
         <template x-if="!isYes && showAppreciation">
           <div class="appreciation-wrapper" data-aos="fade-up">
-            <h2 class="appreciation-title text-center mb-3">For Maam Rona, With Gratitude 💐</h2>
-            <p class="appreciation-hint text-center mb-3" x-show="!appreciationScrolledEnd">
-              ↓ Please scroll down to read the whole message ↓
-            </p>
-
-            <div
-              class="appreciation-scroll"
-              x-ref="appreciationBox"
-              @scroll="checkAppreciationScroll($event)"
-            >
-              <div class="appreciation-section">
-                <h4>1. Dear Maam Rona,</h4>
-                <p>
-                  Before anything else, we just want to take a moment to say thank you.
-                  Thank you for being someone who shows up fully, every single day, for the
-                  people around you. Moments like this don't feel complete without
-                  acknowledging the people who make them possible — and you are one of them. 💕
-                </p>
-              </div>
-
-              <div class="appreciation-section">
-                <h4>2. Your Guidance</h4>
-                <p>
-                  Your guidance has meant more than you probably realize. Whenever things felt
-                  uncertain or overwhelming, your advice and your patience helped make sense of
-                  it all. You have a way of making hard things feel manageable, and that is a
-                  rare and precious gift. 🙏
-                </p>
-              </div>
-
-              <div class="appreciation-section">
-                <h4>3. Your Kindness</h4>
-                <p>
-                  Your kindness never goes unnoticed, even when it's quiet — a small word of
-                  encouragement, a bit of understanding on a hard day, or just being someone
-                  who genuinely listens. Those little moments add up to something big, and we
-                  carry them with us. ✨
-                </p>
-              </div>
-
-              <div class="appreciation-section">
-                <h4>4. Your Inspiration</h4>
-                <p>
-                  You inspire the people around you to do better, try harder, and be kinder —
-                  often without even trying to. Watching the way you handle things with grace
-                  has taught lessons that no lecture ever could. Thank you for leading by
-                  example. 🌟
-                </p>
-              </div>
-
-              <div class="appreciation-section">
-                <h4>5. Thank You, Truly</h4>
-                <p>
-                  So before we ask you anything else, we just wanted you to know how
-                  appreciated you are. Maam Rona, thank you for everything — truly. 💖
-                </p>
-                <p>
-                  And because we appreciate you so much, we'd love nothing more than to
-                  celebrate with you. Which brings us to a question...
-                </p>
-              </div>
+            <h2 class="appreciation-title text-center mb-3">para sa pinakamagayon na maam rona 🌹</h2>
+            <div class="appreciation-card">
+              <h4>hi maam rona,</h4>
+              <p>
+                sasabihon ko na sana talaga, magayonon ka po naappreciate taka. yung ngirit mo
+                pa lang ang gaan na sa pakiramdam, tapos garo mas nagagayon ka pa every time na
+                nahihiling taka. honestly haloy na akong kinikilig saimo 😳💖
+              </p>
+              <p>
+                kaya ayun, nilakasan ko na loob ko para ihapot ini...
+              </p>
             </div>
 
             <div class="d-flex justify-content-center mt-4">
               <button
                 class="btn btn-primary continue-btn"
-                :disabled="!appreciationScrolledEnd"
                 @click="continueToInvitation()"
               >
                 Continue to the Invitation 💌

@@ -6,8 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is an interactive party invitation website (cloned from `josejose321.github.io`), repurposed to
 invite "Maam Rona" to a party on **December 8, 2026**. Before the yes/no question, the page shows a
-scrollable, snap-paginated appreciation message (5 sections) thanking Maam Rona, which must be
-scrolled to the end before the user can continue to the invitation question. The question itself
+short message card admiring Maam Rona's beauty (a sweet crush confession), with a "Continue" button to the invitation question. The question itself
 uses animated GIFs, confetti effects, and interactive buttons that make it progressively harder to
 say "no."
 
@@ -35,16 +34,14 @@ All dependencies are loaded via CDN - no package manager required.
 The site uses Alpine.js with a single component defined by the `start()` function in [index.js](index.js):
 
 **State Management:**
-- `showAppreciation`: Boolean controlling whether the scrollable appreciation message (shown first) or the invitation question is displayed
-- `appreciationScrolledEnd`: Boolean tracking whether the user has scrolled the appreciation message to the end (gates the "Continue" button)
+- `showAppreciation`: Boolean controlling whether the appreciation message (shown first) or the invitation question is displayed
 - `isYes`: Boolean tracking if user clicked "YES" button
 - `noCount`: Counter for how many times user clicked "NO"
 - `gif`: Current displayed GIF (changes to sadder GIFs with each "NO")
 - `btnLabel` and `noLabel`: Dynamic button text
 
 **Key Functions:**
-- `checkAppreciationScroll()` at [index.js:44](index.js#L44) - Detects when the appreciation message box has been scrolled to the bottom
-- `continueToInvitation()` at [index.js:54](index.js#L54) - Hides the appreciation message and reveals the invitation question
+- `continueToInvitation()` - Hides the appreciation message and reveals the invitation question
 - `yesFunction()` - Handles "YES" click: triggers confetti, shows celebration GIFs with AOS animations, displays SweetAlert pointing to the party details
 - `noFunction()` - Handles "NO" click: moves button away, increases YES button size, decreases NO button size, changes button text to be more persuasive, switches to sadder GIF
 - `handleNoHover()` - Repositions NO button to random location when interacted with
@@ -59,7 +56,7 @@ Since this is a static site, development is straightforward:
 
 ## Customization Notes
 
-- The appreciation message content (5 scroll-snapped sections) lives in `index.html` inside `.appreciation-scroll` — edit the text there to personalize it further.
+- The appreciation message content lives in `index.html` inside `.appreciation-card` — edit the text there to personalize it further.
 - The party location is currently a placeholder link (`.gmap-link` in `index.html`, marked with a `TODO` comment) — replace `href="#"` with the real Google Maps link once available.
 - Button size scaling is controlled in `noFunction()` in [index.js](index.js)
 - GIF progression is defined in the `sadGifs` array in [index.js](index.js)

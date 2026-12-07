@@ -700,28 +700,8 @@ div[x-show="isYes"] {
     }
 }
 
-.appreciation-hint {
-    color: #fff;
-    font-size: 0.95rem;
-    opacity: 0.85;
-    animation: bounceHint 1.5s infinite;
-}
-
-@keyframes bounceHint {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(6px);
-    }
-}
-
-.appreciation-scroll {
-    height: 280px;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
+.appreciation-card {
+    padding: 22px 20px;
     background: rgba(255, 255, 255, 0.15);
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
@@ -730,29 +710,13 @@ div[x-show="isYes"] {
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
 }
 
-.appreciation-section {
-    height: 280px;
-    flex-shrink: 0;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 22px 20px;
-    box-sizing: border-box;
-}
-
 @media (min-width: 577px) {
-    .appreciation-scroll,
-    .appreciation-section {
-        height: 320px;
-    }
-
-    .appreciation-section {
+    .appreciation-card {
         padding: 30px 35px;
     }
 }
 
-.appreciation-section h4 {
+.appreciation-card h4 {
     color: #fff;
     font-size: 1.1rem;
     font-weight: 700;
@@ -760,7 +724,7 @@ div[x-show="isYes"] {
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
-.appreciation-section p {
+.appreciation-card p {
     color: #fff;
     font-size: 0.95rem;
     line-height: 1.7;
@@ -769,11 +733,11 @@ div[x-show="isYes"] {
 }
 
 @media (min-width: 577px) {
-    .appreciation-section h4 {
+    .appreciation-card h4 {
         font-size: 1.3rem;
     }
 
-    .appreciation-section p {
+    .appreciation-card p {
         font-size: 1.05rem;
     }
 }

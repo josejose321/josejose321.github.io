@@ -55,9 +55,6 @@ function start() {
 
         continueToInvitation() {
             this.showAppreciation = false;
-            setTimeout(() => {
-                AOS.refresh();
-            }, 100);
         },
 
         startRedirectCountdown(url, label, seconds = 10) {
@@ -162,11 +159,6 @@ function start() {
                     this.startRedirectCountdown("https://www.ngl.link/jose26459", "NGL", 10);
                 }
             });
-
-            // Re-initialize AOS for celebration animations
-            setTimeout(() => {
-                AOS.refresh();
-            }, 100);
         },
 
         handleNoHover(event) {

@@ -44,6 +44,35 @@ function start() {
         gif: "./assets/pikachu-cute.gif",
         noCount: 0,
 
+        // Runs automatically when Alpine initializes the component
+        init() {
+            this.playBgMusic();
+        },
+
+        playBgMusic() {
+            const music = document.getElementById('bgMusic');
+            if (!music) return;
+            music.volume = 0.5;
+
+            // Browsers block autoplay with sound until the user interacts with the page,
+            // so keep retrying on taps/clicks/key presses until playback actually starts.
+            // (touchstart is NOT allowed to start audio - only click/touchend/keydown are.)
+            const events = ['click', 'touchend', 'keydown'];
+            const startOnInteraction = () => {
+                music.play()
+                    .then(() => events.forEach((evt) =>
+                        document.removeEventListener(evt, startOnInteraction, true)
+                    ))
+                    .catch(() => {});
+            };
+
+            music.play().catch(() => {
+                events.forEach((evt) =>
+                    document.addEventListener(evt, startOnInteraction, true)
+                );
+            });
+        },
+
         continueToInvitation() {
             this.showAppreciation = false;
         },

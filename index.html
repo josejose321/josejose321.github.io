@@ -16,7 +16,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="index.css?v=2" />
 
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -34,6 +34,9 @@
   </head>
 
   <body x-data="start()">
+    <!-- Background music: starts on load (or on the first tap/click if the browser blocks autoplay) -->
+    <audio id="bgMusic" src="./assets/bgmusic.mp3" loop preload="auto"></audio>
+
     <!-- Non-blocking redirect countdown badge, kept out of the way so the confetti/GIFs stay visible -->
     <div class="redirect-countdown-badge" x-show="redirectCountdown !== null" x-cloak>
       <span x-text="'Pupunta na po tayo sa ' + redirectLabel + ' sa ' + redirectCountdown + ' segundo... 🎉'"></span>
@@ -245,6 +248,6 @@
       </div>
     </div>
 
-    <script src="index.js"></script>
+    <script src="index.js?v=2"></script>
   </body>
 </html>

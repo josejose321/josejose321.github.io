@@ -105,30 +105,30 @@ function start() {
 
             // Show sweet alert
             Swal.fire({
-                title: '🎉 Yay, Thank You! 🎉',
+                title: '🎉 Yay, thank you po! 🎉',
                 html: `
                     <div style="padding: 20px;">
                         <p style="font-size: 1.3rem; font-weight: 600; margin-bottom: 15px;">
-                            Thank you so much, Maam Rona! 🥰
+                            Thank you talaga maam rona hehe 🥰
                         </p>
                         <p style="font-size: 1.1rem; margin-bottom: 10px;">
-                            We can't wait to celebrate with you on December 8, 2026! 🎈
+                            dai na ako makahalat na maka-celebrate kaiba ka sa december 8, 2026 🎈
                         </p>
                         <p style="font-size: 1rem; color: #666; margin-top: 15px;">
-                            See the party details (date, time, and location) below on this page. ✨
+                            nasa baba po kang page an details kang party (date, time, saka location) ✨
                         </p>
                         <div style="margin-top: 20px; padding: 15px; background: #fff0f5; border-radius: 10px;">
                             <p style="font-size: 0.95rem; color: #e91e63; font-weight: 500;">
-                                💝 Feel free to message us if you have any questions! 💝
+                                💝 kung may hapot ka po, message mo lang ako ha 💝
                             </p>
                         </div>
                     </div>
                 `,
                 icon: 'success',
-                confirmButtonText: '💬 Message on Facebook',
+                confirmButtonText: '💬 message sa facebook',
                 confirmButtonColor: '#f5576c',
                 showCancelButton: true,
-                cancelButtonText: '📮 Send an NGL message',
+                cancelButtonText: '📮 send sa ngl',
                 cancelButtonColor: '#6bcf7f',
                 background: '#fff',
                 customClass: {
@@ -238,14 +238,17 @@ function start() {
                 }
             }
 
-            // A mildly amused GIF for the first couple of clicks, then settle back to neutral
-            if (this.noCount === 1) {
-                this.gif = "./assets/sad1.gif";
-            } else if (this.noCount === 2) {
-                this.gif = "./assets/sad2.gif";
-            } else {
-                this.gif = "./assets/pikachu-cute.gif";
-            }
+            // One sad GIF per NO click (sad1 → sad7), staying on the last one after that
+            const sadGifs = [
+                "./assets/sad1.gif",
+                "./assets/sad2.gif",
+                "./assets/sad3.gif",
+                "./assets/sad4.gif",
+                "./assets/sad5.gif",
+                "./assets/sad6.gif",
+                "./assets/sad7.gif"
+            ];
+            this.gif = sadGifs[Math.min(this.noCount, sadGifs.length) - 1];
 
             // Shake animation only during the playful stage
             if (isPlayfulStage) {

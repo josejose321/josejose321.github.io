@@ -827,3 +827,19 @@ div[x-show="isYes"] {
     height: 100%;
     border: 0;
 }
+
+/* "Creator is sad" mode - only the sad GIF, centered on the screen */
+.creator-sad {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.creator-sad img {
+    max-width: min(90vw, 400px);
+    height: auto;
+    border-radius: 20px;
+}

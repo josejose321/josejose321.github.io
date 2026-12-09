@@ -43,9 +43,12 @@ function start() {
         noLabel: "NO 🙂",
         gif: "./assets/pikachu-cute.gif",
         noCount: 0,
+        isCreatorSad: true,
 
         // Runs automatically when Alpine initializes the component
         init() {
+            // No background music in "creator is sad" mode
+            if (this.isCreatorSad) return;
             this.playBgMusic();
         },
 
